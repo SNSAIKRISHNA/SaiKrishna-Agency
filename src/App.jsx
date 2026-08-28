@@ -34,11 +34,11 @@ export default function App() {
   });
 
   const [details, setDetails] = useState({
-    to: "Sai Traders",
-    place: "Vellore, Tamil Nadu",
+    to: "",
+    place: "",
     date: new Date().toISOString().split("T")[0],
-    invoiceNo: "INV-0031",
-  });
+    invoiceNo: "INV-0001"
+  }); 
 
   const [items, setItems] = useState([
     { id: 1, name: "Jai Moong Dal 1kg", qty: 2, price: 110, gst: 5 },
@@ -385,4 +385,4 @@ export default function App() {
     </div>
   );
 }
-
+
