@@ -1,6 +1,20 @@
-export default function Header({ itemCount = 0, totalAmount = 0, fmt }) {
+export default function Header({
+  itemCount = 0,
+  totalAmount = 0,
+  fmt,
+  theme = "dark",
+  onToggleTheme,
+}) {
+  const isDark = theme === "dark";
+
   return (
-    <header className="relative bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 text-white border-b border-amber-500/20 shadow-2xl overflow-hidden mb-6">
+    <header
+      className={`relative text-white border-b shadow-2xl overflow-hidden mb-6 transition-colors duration-300 ${
+        isDark
+          ? "bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 border-amber-500/20"
+          : "bg-gradient-to-r from-slate-900 via-slate-800 to-amber-900 border-amber-500/30"
+      }`}
+    >
       {/* Glow Effects */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow animation-delay-2000"></div>
@@ -47,8 +61,40 @@ export default function Header({ itemCount = 0, totalAmount = 0, fmt }) {
           </div>
         </div>
 
-        {/* Live Quick Summary Cards Header Right */}
+        {/* Header Right Actions: Quick Summary & Theme Toggle Button */}
         <div className="flex items-center gap-3">
+          {/* Theme Toggle Button at top */}
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-amber-400/30 hover:border-amber-400/70 text-slate-200 text-xs font-bold shadow-lg transition-all duration-300 hover:scale-[1.03] group active:scale-95 cursor-pointer"
+              title={`Switch to ${isDark ? "Light / White" : "Dark"} Theme`}
+            >
+              <div className="relative w-5 h-5 flex items-center justify-center">
+                {isDark ? (
+                  <span className="text-amber-400 text-base transform group-hover:rotate-45 transition-transform duration-300">
+                    🌙
+                  </span>
+                ) : (
+                  <span className="text-amber-300 text-base transform group-hover:rotate-90 transition-transform duration-300">
+                    ☀️
+                  </span>
+                )}
+              </div>
+              <span className="bg-gradient-to-r from-amber-200 to-yellow-400 bg-clip-text text-transparent font-medium">
+                {isDark ? "Dark" : "Light"} Mode
+              </span>
+              <div className="w-8 h-4 bg-slate-800 rounded-full border border-slate-700 relative p-0.5 ml-0.5 flex items-center">
+                <div
+                  className={`w-3 h-3 rounded-full bg-amber-400 transition-transform duration-300 ${
+                    isDark ? "translate-x-4 bg-amber-400" : "translate-x-0 bg-yellow-300"
+                  }`}
+                ></div>
+              </div>
+            </button>
+          )}
+
           <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl px-4 py-2 text-right hidden sm:block shadow-inner">
             <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Items Added</span>
             <span className="text-sm font-bold text-amber-300 font-mono">{itemCount} line items</span>

@@ -14,6 +14,17 @@ export default function App() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [activeTab, setActiveTab] = useState("editor"); // "editor", "preview", "split"
   const [toastMessage, setToastMessage] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("app_theme") || "dark";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("app_theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   const [agency] = useState({
     name: "Saikrishna Agency",
@@ -192,19 +203,43 @@ export default function App() {
     }
   }
 
+  const isDark = theme === "dark";
+
   return (
-    <div className="relative w-full min-h-screen flex flex-col bg-slate-950 text-slate-100 font-['Plus_Jakarta_Sans',sans-serif]">
+    <div
+      className={`relative w-full min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-300 ${
+        isDark ? "bg-slate-950 text-slate-100" : "bg-slate-100 text-slate-900"
+      }`}
+    >
       {/* Background Animated Blobs & Pattern */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-10 left-10 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] animate-blob-slow"></div>
-        <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] animate-blob-slow animation-delay-2000"></div>
-        <div className="absolute inset-0 bg-grid-subtle opacity-40"></div>
+        <div
+          className={`absolute top-10 left-10 w-[500px] h-[500px] rounded-full blur-[120px] animate-blob-slow ${
+            isDark ? "bg-amber-500/10" : "bg-amber-500/15"
+          }`}
+        ></div>
+        <div
+          className={`absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full blur-[120px] animate-blob-slow animation-delay-2000 ${
+            isDark ? "bg-indigo-500/10" : "bg-blue-500/15"
+          }`}
+        ></div>
+        <div
+          className={`absolute inset-0 bg-grid-subtle ${
+            isDark ? "opacity-40" : "opacity-20"
+          }`}
+        ></div>
       </div>
 
       {/* Main Container */}
       <div className="relative z-10 flex-grow flex flex-col">
         {/* Top Header */}
-        <Header itemCount={items.length} totalAmount={total()} fmt={fmt} />
+        <Header
+          itemCount={items.length}
+          totalAmount={total()}
+          fmt={fmt}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
 
         {/* Floating Toast Notification */}
         {toastMessage && (
@@ -216,13 +251,23 @@ export default function App() {
 
         {/* View Toggle Bar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full mb-4 flex items-center justify-between no-print">
-          <div className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
+          <div
+            className={`flex items-center gap-1.5 p-1 rounded-xl border transition-colors ${
+              isDark
+                ? "bg-slate-900/90 border-slate-800"
+                : "bg-white/90 border-slate-200 shadow-sm"
+            }`}
+          >
             <button
               onClick={() => setActiveTab("editor")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "editor"
-                  ? "bg-amber-400 text-slate-950 shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? isDark
+                    ? "bg-amber-400 text-slate-950 shadow-md"
+                    : "bg-amber-500 text-slate-950 shadow-md"
+                  : isDark
+                  ? "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               ✏️ Editor Form
@@ -231,8 +276,12 @@ export default function App() {
               onClick={() => setActiveTab("preview")}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "preview"
-                  ? "bg-amber-400 text-slate-950 shadow-md"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? isDark
+                    ? "bg-amber-400 text-slate-950 shadow-md"
+                    : "bg-amber-500 text-slate-950 shadow-md"
+                  : isDark
+                  ? "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               👁️ Live A4 Preview
@@ -242,7 +291,11 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}
-              className="px-3.5 py-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-amber-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5"
+              className={`px-3.5 py-2 border rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                isDark
+                  ? "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-300 hover:text-amber-300"
+                  : "bg-white border-slate-200 hover:border-slate-300 text-slate-700 hover:text-amber-600 shadow-sm"
+              }`}
               title="Print document directly"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -276,6 +329,7 @@ export default function App() {
                   details={details}
                   setDetails={setDetails}
                   onAutoGenerateNo={generateInvoiceNumber}
+                  theme={theme}
                 />
 
                 <ItemsEditor
@@ -287,6 +341,7 @@ export default function App() {
                   isGenerating={isGenerating}
                   onFillSample={handleFillSample}
                   onClearItems={handleClearItems}
+                  theme={theme}
                 />
               </div>
             ) : (
