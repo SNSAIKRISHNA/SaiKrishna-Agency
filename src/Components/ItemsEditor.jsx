@@ -112,7 +112,7 @@ export default function ItemsEditor({
   isGenerating,
   onFillSample,
   onClearItems,
-  theme = "dark",
+  theme = "light",
 }) {
   const isDark = theme === "dark";
 

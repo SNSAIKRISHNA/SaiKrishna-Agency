@@ -1,4 +1,4 @@
-export default function InvoiceDetails({ details, setDetails, onAutoGenerateNo, theme = "dark" }) {
+export default function InvoiceDetails({ details, setDetails, onAutoGenerateNo, theme = "light" }) {
   const isDark = theme === "dark";
 
   function update(field, value) {

@@ -2,7 +2,7 @@ export default function Header({
   itemCount = 0,
   totalAmount = 0,
   fmt,
-  theme = "dark",
+  theme = "light",
   onToggleTheme,
 }) {
   const isDark = theme === "dark";

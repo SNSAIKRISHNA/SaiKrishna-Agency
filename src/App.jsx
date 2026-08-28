@@ -15,7 +15,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("editor"); // "editor", "preview", "split"
   const [toastMessage, setToastMessage] = useState(null);
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("app_theme") || "dark";
+    return localStorage.getItem("app_theme") || "light";
   });
 
   useEffect(() => {
