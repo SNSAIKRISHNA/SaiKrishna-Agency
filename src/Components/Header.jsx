@@ -21,8 +21,8 @@ export default function Header({
 
       {/* Decorative Gold Accent Lines */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/0 via-amber-400 to-amber-500/0"></div>
-      <div className="absolute top-3 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400/40 rounded-tl"></div>
-      <div className="absolute bottom-3 right-4 w-6 h-6 border-b-2 border-r-2 border-amber-400/40 rounded-br"></div>
+      {/* <div className="absolute top-3 left-4 w-6 h-6 border-t-2 border-l-2 border-amber-400/40 rounded-tl"></div> */}
+      {/* <div className="absolute bottom-3 right-4 w-6 h-6 border-b-2 border-r-2 border-amber-400/40 rounded-br"></div> */}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
         {/* Brand & Logo */}
@@ -95,7 +95,7 @@ export default function Header({
             </button>
           )}
 
-          <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl px-4 py-2 text-right hidden sm:block shadow-inner">
+          {/* <div className="bg-slate-900/80 border border-slate-700/60 rounded-xl px-4 py-2 text-right hidden sm:block shadow-inner">
             <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Items Added</span>
             <span className="text-sm font-bold text-amber-300 font-mono">{itemCount} line items</span>
           </div>
@@ -105,10 +105,9 @@ export default function Header({
             <span className="text-base sm:text-lg font-extrabold text-amber-300 font-mono">
               {fmt ? fmt(totalAmount) : `₹${totalAmount.toFixed(2)}`}
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </header>
   );
 }
-
